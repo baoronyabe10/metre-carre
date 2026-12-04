@@ -1,14 +1,14 @@
 {
-  "name": "Mètre carré - Types de vitres",
+  "name": "Mètre carré — Ky Vitrerie",
   "short_name": "Mètre carré",
-  "description": "Calculateur types de vitres, m2 et prix en FCFA",
-  "lang": "fr",
+  "description": "Calcul de surface en m² et prix en FCFA par type de vitre, avec listes enregistrables et partage WhatsApp.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
+  "lang": "fr",
   "icons": [
     {
       "src": "icon-192.png",

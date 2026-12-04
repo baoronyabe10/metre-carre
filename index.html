@@ -1,475 +1,125 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Mètre carré</title>
-<script>try{var t=localStorage.getItem("cal_theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mètre carré - Types de vitres, m2, prix en FCFA</title>
+<meta name="description" content="Calculateur de types de vitres, m2 et prix en FCFA">
+<meta name="theme-color" content="#064e3b">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#059669;--accent2:#10b981;--border:#e2e8f0;--field:#f8fafc;--shadow:0 12px 35px rgba(15,23,42,.10);color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
-html[data-theme="dark"]{--bg:#0b1120;--card:#162033;--text:#f1f5f9;--muted:#94a3b8;--accent:#34d399;--accent2:#10b981;--border:#2b3a55;--field:#1b2840;--shadow:0 12px 35px rgba(0,0,0,.35);color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#d1fae5 0%,var(--bg) 40%,#e0f2fe 100%);color:var(--text);padding:18px 14px 34px}
-html[data-theme="dark"] body{background:linear-gradient(160deg,#0b1120 0%,#0f172a 50%,#0c1f24 100%)}
-.wrap{max-width:520px;margin:auto}
-button{font-family:inherit}
-
-/* En-tête */
-.header{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#064e3b,#047857 60%,#10b981);color:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
-.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:rgba(255,255,255,.17);font-size:25px;flex:none}
-h1{margin:0;font-size:21px;line-height:1.2}.sub{margin:5px 0 0;color:#d1fae5;font-size:13px}
-.theme-btn{margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.17);color:#fff;font-size:20px;cursor:pointer}
-
-/* Cartes */
-.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px;animation:show .25s ease-out}
-@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.title{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:850;margin-bottom:14px}
-.title small{margin-left:auto;font-size:12px;color:var(--muted);font-weight:700}
-label{display:block;font-size:12px;font-weight:750;margin-bottom:6px;color:var(--muted)}
-input[type=text]{width:100%;height:54px;border:2px solid var(--border);border-radius:14px;outline:none;padding:0 8px;text-align:center;font-size:18px;font-weight:750;color:var(--text);background:var(--field);transition:.2s;font-family:inherit}
-input[type=text]:focus{border-color:var(--accent2);box-shadow:0 0 0 4px rgba(16,185,129,.16)}
-.hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
-.grid3{display:grid;grid-template-columns:1fr 1fr .75fr;gap:8px}.grid3>div{min-width:0}
-.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.grid2>div{min-width:0}
-
-/* Types de vitres */
-.tchips{display:flex;flex-wrap:wrap;gap:8px}
-.tchip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:104px;flex:1 1 104px;max-width:48%;padding:10px 12px;border:2px solid var(--border);border-radius:14px;background:var(--field);color:var(--text);cursor:pointer;text-align:left;position:relative;transition:.15s}
-.tchip b{font-size:15px;font-weight:850;padding-left:16px;position:relative}
-.tchip b::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--c)}
-.tchip small{font-size:12px;color:var(--muted);font-weight:700;padding-left:16px}
-.tchip.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18)}
-.tchip.on b::before{background:#fff}.tchip.on small{color:rgba(255,255,255,.88)}
-.tchip:active{transform:scale(.98)}
-.trow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.tform{margin-top:12px;padding:14px;border:2px dashed var(--border);border-radius:16px;background:var(--field)}
-.tform .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.tform .btns.three{grid-template-columns:1.3fr 1fr}
-.tform input[type=text]{background:var(--card)}
-
-/* Boutons */
-.btn{width:100%;height:52px;border:0;border-radius:14px;font-weight:850;font-size:15px;cursor:pointer}
-.btn.sm{height:44px;font-size:14px}
-.btn:active,.mini:active{transform:scale(.98)}
-.green{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 8px 18px rgba(5,150,105,.28)}
-.red{background:#fee2e2;color:#dc2626}html[data-theme="dark"] .red{background:#4c1d1d;color:#fca5a5}
-.soft{background:var(--field);color:var(--text);border:2px solid var(--border)}
-.wa{background:#dcfce7;color:#15803d}html[data-theme="dark"] .wa{background:#14532d;color:#86efac}
-.actions{display:grid;grid-template-columns:1fr 112px;gap:10px;margin-top:14px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-
-/* Résultat */
-.result{background:linear-gradient(135deg,#0f172a,#064e3b);color:#fff;border-radius:20px;padding:16px;margin-top:16px}
-.rtype{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;margin-bottom:12px;opacity:.95}
-.rtype i{width:11px;height:11px;border-radius:50%;background:#94a3b8;display:inline-block}
-.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cell{background:rgba(255,255,255,.1);border-radius:14px;padding:11px;text-align:center}
-.cell small,.tot small{display:block;font-size:10.5px;font-weight:750;letter-spacing:.5px;text-transform:uppercase;opacity:.75}
-.cell b{display:block;font-size:18px;font-weight:850;margin-top:4px}
-.tot{text-align:center;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
-.tot b{display:block;font-size:34px;font-weight:900;margin-top:4px;color:#6ee7b7}
-
-/* Barre de modification */
-.editbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:14px;background:#fef3c7;color:#92400e;font-size:13px;font-weight:750}
-.editbar button{border:0;background:#fff;color:#92400e;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer}
-html[data-theme="dark"] .editbar{background:#3b2a0e;color:#fcd34d}
-
-/* Liste groupée par type */
-.grp{display:flex;align-items:center;gap:8px;margin:14px 0 8px;padding:9px 12px;border-radius:12px;background:var(--field);border:1px solid var(--border);border-left:6px solid var(--c)}
-.grp:first-child{margin-top:0}
-.grp b{font-size:14px;font-weight:850}
-.grp .gs{font-size:12px;color:var(--muted);font-weight:700}
-.grp .gt{margin-left:auto;color:var(--accent);font-weight:900;font-size:14px;white-space:nowrap}
-.li{border:1px solid var(--border);background:var(--field);border-radius:16px;padding:12px;margin-bottom:10px}
-.li.ed{background:#fef3c7;border-color:#fcd34d}html[data-theme="dark"] .li.ed{background:#3b2a0e;border-color:#92400e}
-.li-top{display:flex;align-items:center;gap:11px}
-.li-n{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:900;font-size:13px}
-.li-main{flex:1;min-width:0;font-size:14px;font-weight:800;line-height:1.35}
-.li-main small{display:block;color:var(--muted);font-weight:700;font-size:12px}
-.li-t{flex:none;font-weight:900;font-size:15px;color:var(--accent)}
-.ha{display:flex;gap:8px;margin-top:10px}
-.mini{flex:1;height:38px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-weight:750;font-size:13px;cursor:pointer}
-.mini.del{color:#dc2626}
-.mini.ok{background:#d1fae5;color:#047857;border-color:#a7f3d0}
-html[data-theme="dark"] .mini.ok{background:#064e3b;color:#6ee7b7;border-color:#065f46}
-.htot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#064e3b;font-weight:900}
-.htot small{display:block;font-size:12px;font-weight:750;opacity:.8}
-.htot b{font-size:20px}
-html[data-theme="dark"] .htot{background:linear-gradient(135deg,#064e3b,#065f46);color:#d1fae5}
-.badge{display:inline-block;background:#d1fae5;color:#047857;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:middle}
-html[data-theme="dark"] .badge{background:#064e3b;color:#6ee7b7}
-.empty{color:var(--muted);font-size:13px;text-align:center;padding:6px 0 2px;line-height:1.5}
-.sv{border:1px solid var(--border);background:var(--field);border-radius:16px;padding:13px;margin-bottom:10px}
-.sv-top{font-size:12px;color:var(--muted);font-weight:700}
-.sv-name{font-size:16px;font-weight:850;margin:3px 0}
-.sv-res{font-size:13px;font-weight:800;color:var(--accent)}
-.sv-det{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
-
-/* Dialogue + toast */
-#dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:300;padding:20px}
-.dbox{background:var(--card);color:var(--text);border-radius:18px;padding:18px;width:100%;max-width:340px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-#dmsg{font-weight:700;margin-bottom:14px;line-height:1.4;white-space:pre-line}
-#dinp{display:none;margin-bottom:14px;width:100%;height:48px;text-align:left;padding:0 14px;font-size:16px}
-.drow{display:flex;gap:10px}.drow button{flex:1;height:48px;border:0;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:none}
-#dno{background:#e2e8f0;color:#0f172a}#dyes{background:#059669;color:#fff}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:400;white-space:nowrap}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-.footer{text-align:center;color:#94a3b8;font-size:11px;padding:4px 0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .card{border-radius:20px}
+  input,select{outline:none}
+  input:focus,select:focus{border-color:#10b981!important;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body class="bg-emerald-950 min-h-screen text-white p-4">
+<div class="max-w-md mx-auto">
 
-<header class="header">
-  <div class="logo">📐</div>
-  <div><h1>Mètre carré</h1><p class="sub">Types de vitres → m² → prix en FCFA</p></div>
-  <button class="theme-btn" id="themeBtn" type="button" onclick="basculerTheme()" aria-label="Changer le thème"></button>
-</header>
-
-<section class="card">
-  <div class="title">🪟 Type de vitre</div>
-  <div id="tchips"></div>
-  <div class="trow">
-    <button class="btn soft sm" type="button" onclick="ouvrirFormType(false)">＋ Nouveau type</button>
-    <button class="btn soft sm" id="btnEditType" type="button" onclick="ouvrirFormType(true)">✏️ Modifier</button>
-  </div>
-  <div class="tform" id="typeForm" style="display:none">
-    <div class="grid2">
-      <div><label>Nom du type</label><input id="tNom" type="text" placeholder="Ex : Claire" autocomplete="off"></div>
-      <div><label>Prix au m² (FCFA)</label><input id="tPrix" type="text" inputmode="decimal" placeholder="20000" autocomplete="off"></div>
+  <!-- HEADER -->
+  <div class="flex items-center gap-3 mb-5">
+    <div class="w-12 h-12 rounded-2xl bg-emerald-500 flex items-center justify-center text-2xl shadow-lg">📐</div>
+    <div>
+      <h1 class="text-xl font-extrabold leading-tight">Mètre carré</h1>
+      <p class="text-emerald-300 text-xs">Types de vitres • m² • Prix en FCFA</p>
     </div>
-    <div class="btns" id="tBtns">
-      <button class="btn green sm" type="button" onclick="validerType()">Enregistrer le type</button>
-      <button class="btn soft sm" type="button" onclick="fermerFormType()">Annuler</button>
+  </div>
+
+  <!-- CALCULATEUR -->
+  <div class="bg-white text-slate-900 card p-5 shadow-2xl">
+    <h2 class="font-bold text-lg mb-4">🧮 Calculateur</h2>
+
+    <label class="text-xs font-bold text-slate-500">TYPE DE VITRE</label>
+    <select id="type" class="w-full border-2 rounded-xl px-3 py-3 mt-1 mb-4 font-semibold">
+      <option value="8000">Vitrage simple - 8 000 FCFA / m²</option>
+      <option value="12000">Vitrage double - 12 000 FCFA / m²</option>
+      <option value="15000">Vitrage trempé - 15 000 FCFA / m²</option>
+      <option value="18000">Vitrage fumé / teinté - 18 000 FCFA / m²</option>
+      <option value="22000">Vitrage feuilleté - 22 000 FCFA / m²</option>
+      <option value="25000">Vitrage miroir - 25 000 FCFA / m²</option>
+      <option value="30000">Vitrage décoratif - 30 000 FCFA / m²</option>
+    </select>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="text-xs font-bold text-slate-500">LARGEUR (m)</label>
+        <input id="largeur" type="number" step="0.01" placeholder="Ex: 1.20" class="w-full border-2 rounded-xl px-3 py-3 mt-1 font-bold">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-500">HAUTEUR (m)</label>
+        <input id="hauteur" type="number" step="0.01" placeholder="Ex: 1.50" class="w-full border-2 rounded-xl px-3 py-3 mt-1 font-bold">
+      </div>
     </div>
-    <button class="btn red sm" id="tDel" type="button" style="margin-top:8px;display:none" onclick="supprimerType()">🗑️ Supprimer ce type</button>
-  </div>
-  <div class="hint" id="typeHint"></div>
-</section>
 
-<section class="card">
-  <div class="title">📏 Dimensions en cm</div>
-  <div class="grid3">
-    <div><label>Largeur (L)</label><input id="L" type="text" inputmode="decimal" placeholder="120" autocomplete="off" oninput="calculer()"></div>
-    <div><label>Hauteur (H)</label><input id="H" type="text" inputmode="decimal" placeholder="80" autocomplete="off" oninput="calculer()"></div>
-    <div><label>Quantité</label><input id="Q" type="text" inputmode="numeric" value="1" oninput="calculer()"></div>
-  </div>
-
-  <div class="editbar" id="editBar" style="display:none"><span id="editTxt"></span><button type="button" onclick="annulerEdit()">Annuler</button></div>
-
-  <div class="result">
-    <div class="rtype"><i id="rDot"></i><span id="rType">Aucun type choisi</span></div>
-    <div class="rgrid">
-      <div class="cell"><small>Surface 1 pièce</small><b id="surf1">0 m²</b></div>
-      <div class="cell"><small>Surface totale</small><b id="surfT">0 m²</b></div>
-      <div class="cell"><small>Prix unitaire</small><b id="pu">0 F</b></div>
-      <div class="cell"><small>Quantité</small><b id="qte">1</b></div>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div>
+        <label class="text-xs font-bold text-slate-500">QUANTITÉ</label>
+        <input id="quantite" type="number" value="1" min="1" class="w-full border-2 rounded-xl px-3 py-3 mt-1 font-bold">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-500">PRIX / m² (FCFA)</label>
+        <input id="prixM2" type="number" value="8000" class="w-full border-2 rounded-xl px-3 py-3 mt-1 font-bold">
+      </div>
     </div>
-    <div class="tot"><small>Total à payer</small><b id="total">0 FCFA</b></div>
+
+    <button onclick="calculer()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-4 rounded-xl mt-5 text-lg shadow-lg">CALCULER →</button>
+
+    <!-- RESULTAT -->
+    <div id="resultat" class="hidden mt-5 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+      <div class="flex justify-between text-sm"><span>Surface 1 vitre :</span><b id="rSurface">-</b></div>
+      <div class="flex justify-between text-sm mt-2"><span>Surface totale :</span><b id="rTotalSurface">-</b></div>
+      <div class="flex justify-between text-sm mt-2"><span>Type :</span><b id="rType">-</b></div>
+      <hr class="my-3 border-emerald-200">
+      <div class="flex justify-between items-center"><span class="font-bold">TOTAL À PAYER :</span><b id="rPrix" class="text-2xl text-emerald-700">-</b></div>
+    </div>
+
+    <button onclick="resetForm()" class="w-full text-slate-400 text-xs mt-4 underline">Réinitialiser</button>
   </div>
 
-  <div class="actions">
-    <button class="btn green" id="btnAdd" type="button" onclick="ajouterListe()">➕ Ajouter à la liste</button>
-    <button class="btn red" type="button" onclick="resetSaisie()">Effacer</button>
+  <!-- INFOS -->
+  <div class="bg-emerald-900/60 border border-emerald-800 card p-4 mt-4 text-xs leading-relaxed text-emerald-100">
+    <b class="text-white">💡 Astuce :</b> Mesure en mètres. Ex : 120 cm = 1.20 m.<br>
+    Formule : Largeur × Hauteur = m². Puis m² × Prix / m² × Quantité = Total.
   </div>
-</section>
 
-<section class="card" id="listCard" style="display:none">
-  <div class="title">📋 Liste de calculs <span class="badge" id="nomBadge" style="display:none"></span></div>
-  <div id="liste"></div>
-  <div class="htot"><div><small id="htSub"></small>TOTAL GÉNÉRAL</div><b id="htTot">0 FCFA</b></div>
-  <div class="row2" style="grid-template-columns:1fr">
-    <button class="btn green" type="button" onclick="enregistrer()">💾 ENREGISTRER LA LISTE</button>
-  </div>
-  <div class="row2">
-    <button class="btn wa" type="button" onclick="partagerCourant()">📤 WhatsApp</button>
-    <button class="btn soft" type="button" onclick="nouvelleListe()">🆕 Nouvelle liste</button>
-  </div>
-</section>
-
-<section class="card" id="saveCard">
-  <div class="title">💾 Enregistrés <small>tes listes sauvegardées</small></div>
-  <div id="saveList"></div>
-</section>
-
-<div class="footer">Mètre carré • types de vitres et listes enregistrables</div>
+  <p class="text-center text-emerald-500 text-[11px] mt-5">Mètre carré • Bobo-Dioulasso • v1.0</p>
 </div>
 
-<div id="toast"></div>
-<div id="dlg"><div class="dbox"><div id="dmsg"></div><input id="dinp" type="text"><div class="drow"><button id="dno" type="button">Annuler</button><button id="dyes" type="button">OK</button></div></div></div>
-
 <script>
-var $=function(id){return document.getElementById(id)};
-/* ===== Boîtes de dialogue ===== */
-function dlg(msg,o){o=o||{};return new Promise(function(res){var d=$("dlg"),i=$("dinp"),y=$("dyes"),n=$("dno");
- $("dmsg").textContent=msg;i.style.display=o.input?"block":"none";i.value=o.def||"";n.style.display=o.info?"none":"block";y.textContent=o.ok||"OK";d.style.display="flex";if(o.input)setTimeout(function(){i.focus()},50);
- var f=function(v){d.style.display="none";y.onclick=n.onclick=null;res(v)};y.onclick=function(){f(o.input?i.value:true)};n.onclick=function(){f(o.input?null:false)}})}
-var dAsk=function(m,ok){return dlg(m,{ok:ok||"Oui"})},dSay=function(m){return dlg(m,{info:1})};
-function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("show")},2200)}
+const typeSelect = document.getElementById('type');
+const prixM2Input = document.getElementById('prixM2');
+typeSelect.addEventListener('change', () => { prixM2Input.value = typeSelect.value; });
 
-/* ===== Formats ===== */
-function num(v){var x=parseFloat(String(v==null?"":v).replace(",",".").replace(/\s/g,""));return isFinite(x)?x:NaN}
-function nf(n){return Math.round(n).toLocaleString("fr-FR")}
-function s3(n){return n.toFixed(3).replace(".",",")}
-function cm(n){return String(Math.round(n*100)/100).replace(".",",")}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function formatFCFA(n){ return Math.round(n).toLocaleString('fr-FR') + ' FCFA'; }
 
-/* ===== État ===== */
-var PAL=["#10b981","#f59e0b","#3b82f6","#ec4899","#8b5cf6","#14b8a6","#ef4444","#64748b"];
-var GRIS="#64748b";
-var types=[];         /* [{id,nom,prix,col}] */
-var selTid=null;      /* type choisi */
-var hist=[];          /* liste en cours */
-var editIdx=-1;       /* ligne en cours de modification */
-var prixForce=null;   /* prix conservé pendant la modification d'une ligne */
-var formEdit=false;   /* le formulaire de type modifie le type choisi */
-var nomListe="",saveId=null;
-var K_TYPES="metre_types",K_SEL="metre_type_sel",K_CUR="metre_cur",K_SAVES="metre_saves";
-
-function lireTypes(){try{var a=JSON.parse(localStorage.getItem(K_TYPES)||"[]");types=Array.isArray(a)?a:[]}catch(e){types=[]}
-  try{var s=localStorage.getItem(K_SEL);selTid=s?Number(s):null}catch(e){}
-  if(!types.some(function(t){return t.id===selTid}))selTid=types.length?types[0].id:null}
-function ecrireTypes(){try{localStorage.setItem(K_TYPES,JSON.stringify(types));localStorage.setItem(K_SEL,String(selTid==null?"":selTid))}catch(e){}}
-function typeSel(){for(var i=0;i<types.length;i++)if(types[i].id===selTid)return types[i];return null}
-function sauverCourant(){try{localStorage.setItem(K_CUR,JSON.stringify({nom:nomListe,saveId:saveId,items:hist}))}catch(e){}}
-function chargerCourant(){try{var o=JSON.parse(localStorage.getItem(K_CUR)||"null");if(o&&Array.isArray(o.items)){hist=o.items;nomListe=o.nom||"";saveId=o.saveId||null}}catch(e){}}
-
-/* ===== Types de vitres ===== */
-function renderTypes(){
-  var box=$("tchips"),t=typeSel();
-  if(!types.length){box.innerHTML='<div class="empty">Aucun type de vitre pour l\'instant.<br>Appuie sur « ＋ Nouveau type » pour créer le premier (Claire, Bronze, Bleu…).</div>'}
-  else box.innerHTML='<div class="tchips">'+types.map(function(x){
-    return'<button class="tchip'+(x.id===selTid?' on':'')+'" style="--c:'+x.col+'" type="button" onclick="choisirType('+x.id+')"><b>'+esc(x.nom)+'</b><small>'+nf(x.prix)+' F / m²</small></button>';
-  }).join("")+'</div>';
-  $("btnEditType").style.display=t?"block":"none";
-  $("typeHint").textContent=types.length?"Touche un type pour le choisir. Il reste choisi pendant que tu ajoutes tes dimensions.":"";
-  $("rType").textContent=t?t.nom+" — "+nf(t.prix)+" F / m²":"Aucun type choisi";
-  $("rDot").style.background=t?t.col:GRIS;
-}
-function choisirType(id){selTid=id;prixForce=null;ecrireTypes();renderTypes();calculer()}
-function ouvrirFormType(edit){
-  var t=typeSel();
-  if(edit&&!t)return;
-  formEdit=!!edit;
-  $("tNom").value=edit?t.nom:"";$("tPrix").value=edit?cm(t.prix):"";
-  $("tDel").style.display=edit?"block":"none";
-  $("typeForm").style.display="block";
-  setTimeout(function(){try{$("tNom").focus()}catch(e){}},50);
-}
-function fermerFormType(){$("typeForm").style.display="none"}
-async function validerType(){
-  var nom=$("tNom").value.trim(),prix=num($("tPrix").value);
-  if(!nom){await dSay("Donne un nom au type (ex : Claire).");return}
-  if(!(prix>0)){await dSay("Entre le prix au m² de ce type.");return}
-  var low=nom.toLowerCase(),cur=formEdit?selTid:null;
-  if(types.some(function(x){return x.nom.toLowerCase()===low&&x.id!==cur})){await dSay("Un type « "+nom+" » existe déjà.");return}
-  if(formEdit){var t=typeSel();t.nom=nom;t.prix=prix}
-  else{
-    var used={};types.forEach(function(x){used[x.col]=1});
-    var col=PAL.filter(function(c){return!used[c]})[0]||PAL[types.length%PAL.length];
-    var id=Date.now();while(types.some(function(x){return x.id===id}))id++;
-    types.push({id:id,nom:nom,prix:prix,col:col});selTid=id;
-  }
-  prixForce=null;ecrireTypes();fermerFormType();renderTypes();calculer();toast(formEdit?"Type modifié ✅":"Type ajouté ✅");
-}
-async function supprimerType(){
-  var t=typeSel();if(!t)return;
-  if(!await dAsk("Supprimer le type « "+t.nom+" » ?\nLes lignes déjà dans ta liste gardent leur prix."))return;
-  types=types.filter(function(x){return x.id!==t.id});selTid=types.length?types[0].id:null;
-  prixForce=null;ecrireTypes();fermerFormType();renderTypes();calculer();
-}
-
-/* ===== Calcul ===== */
 function calculer(){
-  var L=num($("L").value)||0,H=num($("H").value)||0,Q=Math.max(1,Math.round(num($("Q").value)||1));
-  var t=typeSel(),prix=prixForce!=null?prixForce:(t?t.prix:0);
-  if(L>0&&H>0){
-    var s1=(L/100)*(H/100),st=s1*Q,pu=Math.round(s1*prix),total=pu*Q;
-    $("surf1").textContent=s3(s1)+" m²";$("surfT").textContent=s3(st)+" m²";$("pu").textContent=nf(pu)+" F";$("qte").textContent=Q;$("total").textContent=nf(total)+" FCFA";
-    return{L:L,H:H,Q:Q,s1:s1,st:st,pu:pu,total:total,prix:prix};
-  }
-  $("surf1").textContent="0 m²";$("surfT").textContent="0 m²";$("pu").textContent="0 F";$("qte").textContent=Q;$("total").textContent="0 FCFA";
-  return null;
+  const L = parseFloat(document.getElementById('largeur').value);
+  const H = parseFloat(document.getElementById('hauteur').value);
+  const q = parseInt(document.getElementById('quantite').value) || 1;
+  const prix = parseFloat(prixM2Input.value) || 0;
+  if(!L || !H || L<=0 || H<=0){ alert('Mets la largeur et la hauteur en mètres, ex : 1.20 et 1.50'); return; }
+  const surf = L * H;
+  const surfTot = surf * q;
+  const total = surfTot * prix;
+  document.getElementById('resultat').classList.remove('hidden');
+  document.getElementById('rSurface').textContent = surf.toFixed(2) + ' m²';
+  document.getElementById('rTotalSurface').textContent = surfTot.toFixed(2) + ' m²';
+  document.getElementById('rType').textContent = typeSelect.options[typeSelect.selectedIndex].text;
+  document.getElementById('rPrix').textContent = formatFCFA(total);
+  document.getElementById('resultat').scrollIntoView({behavior:'smooth'});
 }
-
-/* ===== Liste en cours (groupée par type) ===== */
-function ajouterListe(){
-  var r=calculer(),t=typeSel(),old=editIdx>=0?hist[editIdx]:null;
-  if(!r){dSay("Entre la largeur et la hauteur d'abord.");return}
-  if(!t&&!old){dSay("Choisis d'abord un type de vitre, ou crées-en un avec « ＋ Nouveau type ».");return}
-  if(!(r.prix>0)){dSay("Le prix au m² de ce type est à 0. Modifie le type.");return}
-  if(t){r.tid=t.id;r.tnom=t.nom;r.tcol=t.col}
-  else{r.tid=old.tid;r.tnom=old.tnom;r.tcol=old.tcol}
-  if(old){hist[editIdx]=r;editIdx=-1;prixForce=null;majEdit();toast("Ligne mise à jour ✅")}
-  else{hist.unshift(r);toast("Ajouté : "+r.tnom+" ✅")}
-  sauverCourant();renderListe();
-  $("L").value="";$("H").value="";$("Q").value=1;calculer();
-  try{$("L").focus()}catch(e){}
+function resetForm(){
+  document.getElementById('largeur').value='';
+  document.getElementById('hauteur').value='';
+  document.getElementById('quantite').value=1;
+  document.getElementById('resultat').classList.add('hidden');
 }
-function groupes(){
-  var map={},ordre=[];
-  hist.forEach(function(h,i){
-    var k=h.tid!=null?"t"+h.tid:"n"+(h.tnom||"");
-    if(!map[k]){map[k]={key:k,tid:h.tid,nom:h.tnom||"Sans type",col:h.tcol||GRIS,idx:[]};ordre.push(k)}
-    map[k].idx.push(i);
-  });
-  var out=[];
-  types.forEach(function(t){var g=map["t"+t.id];if(g){out.push(g);delete map["t"+t.id]}});
-  ordre.forEach(function(k){if(map[k])out.push(map[k])});
-  return out;
-}
-function libelleLigne(i){
-  var g=groupes();
-  for(var a=0;a<g.length;a++){var p=g[a].idx.indexOf(i);if(p>=0)return g[a].nom+" n°"+(p+1)}
-  return"n°"+(i+1);
-}
-function majEdit(){
-  var on=editIdx>=0;
-  $("btnAdd").textContent=on?"✅ Mettre à jour":"➕ Ajouter à la liste";
-  $("editBar").style.display=on?"flex":"none";
-  if(on)$("editTxt").textContent="✏️ Modification : "+libelleLigne(editIdx);
-}
-function modifierLigne(i){
-  var h=hist[i];if(!h)return;
-  editIdx=i;
-  if(types.some(function(t){return t.id===h.tid})){selTid=h.tid;ecrireTypes();renderTypes()}
-  prixForce=h.prix;
-  $("L").value=cm(h.L);$("H").value=cm(h.H);$("Q").value=h.Q;
-  calculer();majEdit();renderListe();
-  try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}
-}
-function annulerEdit(){editIdx=-1;prixForce=null;$("L").value="";$("H").value="";$("Q").value=1;calculer();majEdit();renderListe()}
-async function supprimerLigne(i){
-  if(!await dAsk("Supprimer la ligne « "+libelleLigne(i)+" » ?"))return;
-  hist.splice(i,1);
-  if(editIdx===i){editIdx=-1;prixForce=null;$("L").value="";$("H").value="";$("Q").value=1;calculer()}else if(editIdx>i)editIdx--;
-  sauverCourant();renderListe();majEdit();
-}
-function totaux(items){var t=0,s=0,p=0;items.forEach(function(h){t+=h.total;s+=h.st;p+=h.Q});return{total:t,surf:s,pcs:p}}
-function renderListe(){
-  var card=$("listCard");
-  if(!hist.length){card.style.display="none";$("liste").innerHTML="";return}
-  card.style.display="block";
-  var b=$("nomBadge");b.style.display=nomListe?"inline-block":"none";b.textContent=nomListe;
-  $("liste").innerHTML=groupes().map(function(g){
-    var tt=totaux(g.idx.map(function(i){return hist[i]}));
-    var head='<div class="grp" style="--c:'+g.col+'"><b>'+esc(g.nom)+'</b><span class="gs">'+tt.pcs+' pièce'+(tt.pcs>1?'s':'')+' · '+s3(tt.surf)+' m²</span><span class="gt">'+nf(tt.total)+' F</span></div>';
-    var lines=g.idx.map(function(i,p){
-      var h=hist[i];
-      return'<div class="li'+(i===editIdx?' ed':'')+'" style="--c:'+g.col+'"><div class="li-top"><div class="li-n">'+(p+1)+'</div>'+
-       '<div class="li-main">'+cm(h.L)+' × '+cm(h.H)+' cm'+(h.Q>1?' <span style="color:var(--muted)">× '+h.Q+'</span>':'')+'<small>'+s3(h.st)+' m² · '+nf(h.prix)+' F/m²</small></div>'+
-       '<div class="li-t">'+nf(h.total)+' F</div></div>'+
-       '<div class="ha"><button class="mini" type="button" onclick="modifierLigne('+i+')">✏️ Modifier</button><button class="mini del" type="button" onclick="supprimerLigne('+i+')">🗑️ Supprimer</button></div></div>';
-    }).join("");
-    return head+lines;
-  }).join("");
-  var t=totaux(hist);
-  $("htSub").textContent=t.pcs+" pièce"+(t.pcs>1?"s":"")+" · "+s3(t.surf)+" m²";
-  $("htTot").textContent=nf(t.total)+" FCFA";
-}
-function resetSaisie(){editIdx=-1;prixForce=null;majEdit();renderListe();$("L").value="";$("H").value="";$("Q").value=1;calculer()}
-async function nouvelleListe(){
-  if(hist.length&&!await dAsk("Vider la liste en cours ?\nPense à l'enregistrer d'abord si tu veux la garder.","Vider"))return;
-  hist=[];editIdx=-1;prixForce=null;nomListe="";saveId=null;sauverCourant();majEdit();renderListe();
-}
-
-/* ===== WhatsApp (groupé par type) ===== */
-function groupesDe(items){
-  var map={},ordre=[];
-  items.forEach(function(h){var k=h.tid!=null?"t"+h.tid:"n"+(h.tnom||"");if(!map[k]){map[k]={nom:h.tnom||"Sans type",items:[]};ordre.push(k)}map[k].items.push(h)});
-  var out=[];
-  types.forEach(function(t){var g=map["t"+t.id];if(g){out.push(g);delete map["t"+t.id]}});
-  ordre.forEach(function(k){if(map[k])out.push(map[k])});
-  return out;
-}
-function texteListe(items,nom){
-  var txt="📐 CALCUL METRE CARRE - KY VITRERIE\n"+(nom?"Client / chantier : "+nom+"\n":"")+"\n",tot=0;
-  groupesDe(items).forEach(function(g){
-    txt+="🔹 "+g.nom.toUpperCase()+"\n";
-    g.items.forEach(function(h,i){
-      txt+=(i+1)+". "+cm(h.L)+"x"+cm(h.H)+"cm Qte:"+h.Q+" => "+s3(h.st)+"m² - Prix m² "+nf(h.prix)+"F - PU "+nf(h.pu)+"F - Total "+nf(h.total)+"F\n";
-      tot+=h.total;
-    });
-    var t=totaux(g.items);
-    txt+="Sous-total "+g.nom+" : "+t.pcs+" pcs - "+s3(t.surf)+"m² - "+nf(t.total)+"F\n\n";
-  });
-  return txt+"TOTAL: "+nf(tot)+" FCFA\nKyvitrerie@gmail.com";
-}
-function ouvrirWhatsApp(items,nom){
-  if(!items.length){dSay("Aucun calcul.");return}
-  window.open("https://wa.me/?text="+encodeURIComponent(texteListe(items,nom)),"_blank");
-}
-function partagerCourant(){ouvrirWhatsApp(hist,nomListe)}
-
-/* ===== Enregistrés ===== */
-function lireSaves(){try{var a=JSON.parse(localStorage.getItem(K_SAVES)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
-function ecrireSaves(a){try{localStorage.setItem(K_SAVES,JSON.stringify(a))}catch(e){}}
-async function enregistrer(){
-  if(!hist.length){await dSay("Ajoute au moins un calcul à la liste avant d'enregistrer.");return}
-  var nom=await dlg("Nom de l'enregistrement (client, chantier…)",{input:1,def:nomListe,ok:"Enregistrer"});
-  if(nom===null)return;nom=nom.trim();
-  if(!nom){await dSay("Donne un nom pour retrouver cette liste plus tard.");return}
-  var a=lireSaves(),low=nom.toLowerCase(),autre=null;
-  a.forEach(function(x){if(String(x.nom).toLowerCase()===low&&x.id!==saveId)autre=x});
-  if(autre&&!await dAsk("« "+nom+" » existe déjà. Le remplacer par cette liste ?"))return;
-  if(autre)a=a.filter(function(x){return x.id!==autre.id});
-  var id=saveId||(autre?autre.id:Date.now());
-  a=a.filter(function(x){return x.id!==id});
-  a.unshift({id:id,date:new Date().toISOString(),nom:nom,items:hist});
-  ecrireSaves(a.slice(0,300));
-  nomListe=nom;saveId=id;sauverCourant();renderListe();afficherSaves();toast("Enregistré ✅");
-}
-function afficherSaves(){
-  var a=lireSaves(),box=$("saveList");
-  if(!a.length){box.innerHTML='<div class="empty">Aucune liste enregistrée.<br>Ajoute des calculs puis appuie sur « Enregistrer la liste ».</div>';return}
-  box.innerHTML=a.map(function(x){
-    var d=new Date(x.date).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"});
-    var t=totaux(x.items);
-    var det=groupesDe(x.items).map(function(g){var u=totaux(g.items);return esc(g.nom)+" : "+s3(u.surf)+" m²"}).join(" · ");
-    return'<div class="sv"><div class="sv-top">'+d+' · '+x.items.length+' ligne'+(x.items.length>1?'s':'')+'</div><div class="sv-name">'+esc(x.nom)+'</div>'+
-     '<div class="sv-res">'+nf(t.total)+' FCFA · '+s3(t.surf)+' m²</div><div class="sv-det">'+det+'</div>'+
-     '<div class="ha"><button class="mini ok" type="button" onclick="ouvrirSave('+x.id+')">Ouvrir</button><button class="mini" type="button" onclick="waSave('+x.id+')">📤</button><button class="mini" type="button" onclick="renommerSave('+x.id+')">Renommer</button><button class="mini del" type="button" onclick="supprimerSave('+x.id+')">Supprimer</button></div></div>';
-  }).join("");
-}
-async function ouvrirSave(id){
-  var x=lireSaves().filter(function(v){return v.id===id})[0];if(!x)return;
-  if(hist.length&&saveId!==id&&!await dAsk("Remplacer la liste en cours par « "+x.nom+" » ?\nLa liste en cours n'est pas perdue si elle est déjà enregistrée.","Ouvrir"))return;
-  hist=JSON.parse(JSON.stringify(x.items));nomListe=x.nom;saveId=x.id;editIdx=-1;prixForce=null;
-  sauverCourant();majEdit();renderListe();toast("Liste ouverte ✅");
-  try{$("listCard").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
-}
-function waSave(id){var x=lireSaves().filter(function(v){return v.id===id})[0];if(x)ouvrirWhatsApp(x.items,x.nom)}
-async function renommerSave(id){
-  var a=lireSaves(),x=a.filter(function(v){return v.id===id})[0];if(!x)return;
-  var nom=await dlg("Nouveau nom",{input:1,def:x.nom,ok:"Renommer"});
-  if(nom===null)return;nom=nom.trim();if(!nom)return;
-  x.nom=nom;ecrireSaves(a);if(saveId===id){nomListe=nom;sauverCourant();renderListe()}afficherSaves();toast("Renommé ✅");
-}
-async function supprimerSave(id){
-  var x=lireSaves().filter(function(v){return v.id===id})[0];if(!x)return;
-  if(!await dAsk("Supprimer « "+x.nom+" » ?"))return;
-  ecrireSaves(lireSaves().filter(function(v){return v.id!==id}));
-  if(saveId===id){saveId=null;sauverCourant()}
-  afficherSaves();
-}
-
-/* ===== Thème ===== */
-function majBtnTheme(){$("themeBtn").textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙"}
-function basculerTheme(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("cal_theme",n)}catch(e){}majBtnTheme()}
-
-/* ===== Démarrage ===== */
-lireTypes();chargerCourant();majBtnTheme();renderTypes();calculer();renderListe();afficherSaves();
-window.baoBack=function(){var d=$("dlg");if(d&&d.style.display==="flex"){var n=$("dno"),y=$("dyes");(n&&n.style.display!=="none"?n:y).click();return true}
- if($("typeForm").style.display==="block"){fermerFormType();return true}
- if(editIdx>=0){annulerEdit();return true}
- return false};
 </script>
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.baoronyabe10.twa",
+        "sha256_cert_fingerprints": ["22:44:10:8B:71:2B:A3:3C:22:3B:C8:B3:1B:B1:02:7B:F7:94:87:4A:4B:33:5D:51:A1:BF:6A:9B:12:B4:C5:29"]
+      }
+    }]
